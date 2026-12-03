@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acompaña · Portal institucional</title>
+<link rel="icon" href="assets/icon-acompana.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/web.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="grid" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6z"/><path d="M9 4v14M15 6v14.5"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+ <symbol id="bld" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="m3 3 18 18"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></symbol>
+ <symbol id='plus' viewBox='0 0 24 24'><path d='M12 5v14M5 12h14'/></symbol>
+ <symbol id='minus' viewBox='0 0 24 24'><path d='M5 12h14'/></symbol>
+ <symbol id='tgt' viewBox='0 0 24 24'><circle cx='12' cy='12' r='3'/><circle cx='12' cy='12' r='7'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/></symbol>
+ <symbol id='x' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6 6 18'/></symbol>
+ <symbol id='dl' viewBox='0 0 24 24'><path d='M12 4v11m-4-4 4 4 4-4M5 20h14'/></symbol>
+ <symbol id='warn' viewBox='0 0 24 24'><path d='m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3'/><path d='M12 9v4M12 17h.01'/></symbol>
+ <symbol id='info' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 11v5M12 8h.01'/></symbol>
+ <symbol id='prn' viewBox='0 0 24 24'><path d='M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2'/><rect x='7' y='14' width='10' height='7' rx='1'/></symbol>
+ <symbol id='srch' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-4-4'/></symbol>
+ <symbol id='back' viewBox='0 0 24 24'><path d='M19 12H5M11 6l-6 6 6 6'/></symbol>
+ <symbol id='pen' viewBox='0 0 24 24'><path d='M4 20h4L19 9l-4-4L4 16z'/><path d='m13.5 6.5 4 4'/></symbol>
+ <symbol id='chk' viewBox='0 0 24 24'><path d='m5 12 5 5 9-10'/></symbol>
+ <symbol id='chat' viewBox='0 0 24 24'><path d='M4 5h16v11H9l-5 4z'/><path d='M8 9h8M8 12h5'/></symbol>
+ <symbol id='doc' viewBox='0 0 24 24'><rect x='4' y='3' width='16' height='18' rx='1'/><path d='M8 8h8M8 12h8M8 16h8'/></symbol>
+ <symbol id='inst' viewBox='0 0 24 24'><path d='M3 9 12 4l9 5H3z'/><path d='M5 9v8M9 9v8M15 9v8M19 9v8M3 20h18'/></symbol>
+ <symbol id='phone' viewBox='0 0 24 24'><path d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/></symbol>
+</svg>
+
+<!-- 1. Carga institucional -->
+<section class="screen on" id="load" aria-live="polite">
+ <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="url(#loadGradient)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Escudo de Acompaña">
+  <defs><linearGradient id="loadGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c7adff"/><stop offset="100%" stop-color="#8b68eb"/></linearGradient></defs>
+  <use href="#shield"/>
+ </svg>
+ <h1>Acompaña</h1>
+ <div class="kicker">PORTAL INSTITUCIONAL</div>
+ <div class="spin" aria-hidden="true"></div>
+ <small>Estableciendo conexión segura…</small>
+ <button class="skip" id="skipLoad" type="button">Saltar</button>
+</section>
+
+<!-- 2. Acceso -->
+<section class="screen" id="login">
+ <aside class="side">
+  <div class="brand"></div>
+  <nav class='nav' inert></nav>
+  <div class="sbox"><svg class="i"><use href="#shield"/></svg><b>Acceso restringido</b>Ingresa para acceder a las secciones institucionales.</div>
+ </aside>
+ <div class="hero">
+  <svg class="sky" id="sky" viewBox="0 0 340 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="z brand"></div>
+  <div class="z">
+   <hr>
+   <h2>Información para actuar. Reserva para proteger.</h2>
+   <p>Análisis territorial para prevenir el acoso sexual callejero, con resguardo de la identidad de las víctimas.</p>
+   <footer>Municipios · Policía · Personal autorizado</footer>
+  </div>
+ </div>
+ <div class="formw">
+  <form class="form" id="f" novalidate>
+   <div class="brand"></div>
+   <div class="tag"><svg class="i" style="width:14px;height:14px"><use href="#shield"/></svg>ACCESO RESTRINGIDO</div>
+   <h1>Ingreso Profesional</h1>
+   <p class="sub">Utiliza las credenciales asignadas por institución.</p>
+   <label for="em">Correo</label>
+   <div class="inp"><input id="em" type="email" placeholder="nombre@institucion.gob" autocomplete="off"><svg class="i"><use href="#mail"/></svg></div>
+   <label for="pw">Contraseña</label>
+   <div class="inp"><input id="pw" type="password" placeholder="Ingresa tu contraseña" autocomplete="off"><button type="button" id="eye" aria-label="Mostrar u ocultar contraseña"><svg class="i"><use href="#eye"/></svg></button></div>
+   <a class="forgot" href="#" onclick="return false">¿Olvidaste tu contraseña?</a>
+   <label class="chk" style="margin:0"><input type="checkbox" id="ck"><span>Acepto los términos de confidencialidad y reserva legal de las víctimas.<small id="hint">Obligatorio para ingresar · Casilla sin marcar</small></span></label>
+   <div class='alert' id='al' role='alert'></div>
+   <button class='btn' type='submit'>Ingresar</button>
+   <div class="note"><svg class="i"><use href="#lock"/></svg><span>Las consultas quedan registradas. No se muestran nombres ni datos personales de las víctimas.</span></div>
+  </form>
+ </div>
+</section>
+
+<!-- 3. Resumen de jurisdicción -->
+<section class='screen app' id='dash'>
+ <aside class="side">
+  <div class="brand"></div>
+  <nav class="nav" data-on="0"></nav>
+  <div class="sbox"><svg class="i"><use href="#shield"/></svg><b>Sesión institucional</b>Acceso autorizado · Datos sin identificación personal</div>
+  <div class="user"><svg class="i"><use href="#bld"/></svg><div>Distrito Central<small>Unidad de análisis</small></div><button class='out' aria-label="Cerrar sesión"><svg class="i"><use href="#out"/></svg></button></div>
+ </aside>
+ <div class="main">
+  <header class="top">
+   <div><h2>Resumen de Jurisdicción</h2><p>Distrito Central · Visión agregada de incidencias</p></div>
+   <div class="date"><svg class="i" style="width:16px;height:16px"><use href="#cal"/></svg>01 – 30 sep 2026<svg class="i" style="width:14px;height:14px"><use href="#down"/></svg></div>
+  </header>
+  <div class="body">
+   <div class="meta"><span>● Datos de demostración · Septiembre 2026</span><span>Corte: 30 sep · 23:59</span></div>
+   <div class="cards">
+    <div class="card stat"><div class="h">Total Reportes<svg class="i" style="width:16px;height:16px"><use href="#file"/></svg></div><strong id="totalCount">128</strong><small>Reportes anónimos en el periodo</small></div>
+    <div class="card stat"><div class="h">Hora de mayor riesgo<svg class="i" style="width:16px;height:16px"><use href="#clock"/></svg></div><strong id="peakRange">18:00 - 24:00</strong><small id="peakSub">Distribución calculada desde los registros</small></div>
+    <div class="card stat"><div class="h">Zonas críticas<svg class="i" style="width:16px;height:16px"><use href="#pin"/></svg></div><strong id="criticalZoneCount">3</strong><small id="criticalZoneLabel">Áreas con 21 reportes o más</small></div>
+   </div>
+   <div class="row2">
+    <div class="card">
+     <div class="summaryHead"><h3 id="typeTitle">Tipos de incidente</h3><label>Ver<select class="chartMode" data-chart="typeChart" data-title="typeTitle" data-sub="typeSub"><option value="types">Tipos de incidente</option><option value="hours">Franja horaria</option><option value="zones">Zonas</option></select></label></div><p class="sub" id="typeSub">Casos registrados · Clasificación principal</p>
+     <div class="chart" id="typeChart"></div>
+    </div>
+    <div class="card">
+     <div class="summaryHead"><h3 id="hourTitle">Distribución por franja horaria</h3><label>Ver<select class="chartMode" data-chart="hourChart" data-title="hourTitle" data-sub="hourSub"><option value="hours">Franja horaria</option><option value="types">Tipos de incidente</option><option value="zones">Zonas</option></select></label></div><p class="sub" id="hourSub">Casos con hora registrada · intervalos de 6 horas</p>
+     <div class="chart" id="hourChart"></div>
+    </div>
+   </div>
+   <div class="card">
+    <h3>Últimos reportes anónimos</h3><p class="sub">Los 5 más recientes · Selecciona un reporte para ver sus datos</p>
+    <div class="tw"><table>
+     <thead><tr><th>Fecha</th><th>Hora</th><th>Zona</th><th>Tipo</th></tr></thead>
+     <tbody id="latestRows"></tbody>
+    </table></div>
+   </div>
+   <div class="card">
+    <div class="ph"><h3>Prioridad territorial</h3><span>3 zonas · 85 reportes · 66% del total</span></div>
+    <div class="pl">
+     <div class="pi"><i><svg class="i"><use href="#pin"/></svg></i><div><b>Estación Norte</b><small>36 reportes en el periodo</small></div></div>
+     <div class="pi"><i><svg class="i"><use href="#pin"/></svg></i><div><b>Mercado</b><small>28 reportes en el periodo</small></div></div>
+     <div class="pi"><i><svg class="i"><use href="#pin"/></svg></i><div><b>Av. Central</b><small>21 reportes en el periodo</small></div></div>
+    </div>
+   </div>
+   <div class="foot"><svg class="i"><use href="#lock"/></svg>Información agregada para prevención. Las ubicaciones se presentan por zona, no por domicilio.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 4. Mapa de incidencias -->
+<section class='screen app' id='map'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Mapa de Incidencias</h2><p>Distrito Central · Análisis espacial por zona</p></div>
+   <div class='date'><svg class='i' style='width:16px;height:16px'><use href='#cal'/></svg>01 – 30 sep 2026<svg class='i' style='width:14px;height:14px'><use href='#down'/></svg></div>
+  </header>
+  <div class='body mb'>
+   <div class='mcol'>
+    <div class='mh'><b id='cnt'>128 reportes · 6 agrupaciones</b><span>● Datos de demostración</span></div>
+    <div class='map'>
+     <div id='mapCanvas' role='region' aria-label='Mapa interactivo del Distrito Central'></div>
+     <div class='chip'><svg class='i' style='width:15px;height:15px'><use href='#pin'/></svg>Distrito Central</div>
+     <button class='panicBtn' id='panicBtn' type='button' aria-label='Activar alerta de pánico; guardar fecha, hora y ubicación'><svg class='i' aria-hidden='true'><use href='#warn'/></svg><span>Alerta de pánico</span></button>
+     <small class='panicHint'>Al presionar pedirá permiso GPS; guarda aquí, no avisa a emergencias.</small>
+     <div class='ctl'><button id='zi' aria-label='Acercar mapa'><svg class='i'><use href='#plus'/></svg></button><button id='zo' aria-label='Alejar mapa'><svg class='i'><use href='#minus'/></svg></button><button id='zr' aria-label='Centrar mapa'><svg class='i'><use href='#tgt'/></svg></button></div>
+     <div class='lg'><b>Incidencias y zonas seguras</b><span><i class='d f'></i>Incidencias · haz clic para bitácora</span><span><i class='d safe'></i>Zonas seguras · información</span></div>
+     <div class='mapStatus' id='mapStatus' role='status' hidden></div>
+     <div class='panicStatus' id='panicStatus' role='status' aria-live='polite' hidden></div>
+    </div>
+    <div class='foot'><svg class='i'><use href='#lock'/></svg>Ubicaciones aproximadas por zona · Cartografía de Esri · Sin datos personales</div>
+   </div>
+   <aside class='card flt'>
+    <h3>Filtros de Análisis</h3><p class='sub'>Selecciona criterios para la vista territorial.</p>
+    <b class='fl'>Tipo de Acoso</b>
+    <label class='ft'><input type='checkbox' checked><span>Verbal</span><em>76</em></label>
+    <label class='ft'><input type='checkbox' checked><span>Seguimiento</span><em>34</em></label>
+    <label class='ft'><input type='checkbox' checked><span>Físico</span><em>18</em></label>
+    <hr>
+    <b class='fl'>Franja Horaria</b>
+    <div class='hl'><span id='h0'>00:00</span><span id='h1'>24:00</span></div>
+    <div class='rng'><i></i><input type='range' id='r0' min='0' max='24' value='0' aria-label='Hora inicial'><input type='range' id='r1' min='0' max='24' value='24' aria-label='Hora final'></div>
+    <div class='tk'><span>00 h</span><span>06 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+    <button class='btn' id='ap'>Aplicar filtros</button>
+    <button class='btn ghost' id='pdf'><svg class='i'><use href='#dl'/></svg>Exportar a PDF</button>
+    <div class='sum'><b id='sn'>128 reportes en la vista</b><span id='ss'>Todos los tipos · Todo el día · Septiembre 2026</span></div>
+   </aside>
+  </div>
+  <aside class='dr' id='dr' aria-label='Bitácora de zona'>
+   <div class='dh'><span id='drLabel'>BITÁCORA DE ZONA</span><button id='dx' aria-label='Cerrar'><svg class='i'><use href='#x'/></svg></button></div>
+   <h2 id='drTitle'>Añadir información complementaria<span id='dz'></span></h2>
+   <div class='zc'><svg class='i'><use href='#pin'/></svg><div><b id='zt'></b><small id='zs'></small></div></div>
+   <div class='safeInfo' id='safeInfo' hidden><div class='safeBadge'><span>✓</span>Zona segura</div><b id='safeHeading'></b><p id='safeText'></p><small id='safeMeta'></small></div>
+   <div class='incidentOnly' id='incidentForm'>
+    <small class='hp' id='st' style='margin:10px 0 0'></small>
+    <label for='tx'>Resumen de hallazgos de patrullaje o comentarios vecinales</label>
+    <textarea id='tx' maxlength='1000' placeholder='Escribe información respaldada por una fuente. No incluyas nombres, domicilios ni datos que identifiquen a personas.'></textarea>
+    <small class='cc' id='cc'>0 / 1.000 caracteres</small>
+    <label for='mapType'>Tipo de incidente</label>
+    <div class='inp'><select id='mapType'><option value=''>Seleccionar tipo</option><option>Verbal</option><option>Seguimiento</option><option>Físico</option></select><svg class='i'><use href='#down'/></svg></div>
+    <label for='or'>Origen de la información</label>
+    <div class='inp'><select id='or'><option value=''>Seleccionar origen</option><option>Patrullaje</option><option>Comentarios vecinales</option><option>Otra fuente</option></select><svg class='i'><use href='#down'/></svg></div>
+    <small class='hp'>Patrullaje · Comentarios vecinales · Otra fuente</small>
+    <button class='btn' id='sv'>Guardar en bitácora de la zona</button>
+    <div class='note'><svg class='i'><use href='#lock'/></svg><span>Uso institucional. Añadir contexto no modifica los reportes ni confirma hechos.</span></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- 5. Comparativa de intervenciones -->
+<section class='screen app' id='cmp'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Comparativa de Intervenciones</h2><p>Distrito Central · Lectura descriptiva, sin inferencia causal</p></div>
+   <div class='date'><svg class='i' style='width:16px;height:16px'><use href='#cal'/></svg>Escenario de demostración<svg class='i' style='width:14px;height:14px'><use href='#down'/></svg></div>
+  </header>
+  <div class='body'>
+   <div class='meta'><span>● Datos demostrativos · A y B no representan una evaluación real</span><span id='sc'>Misma escala · 30 días por periodo</span></div>
+   <div class='g2'>
+    <div class='card pc'><h3>Período A (Antes)</h3><div class='datePick'><input type='date' id='a0' aria-label='Fecha de inicio del período A'><button type='button' class='dateTrigger' data-picker='a0' aria-label='Abrir calendario para el período A'><svg class='i'><use href='#cal'/></svg></button></div><small id='sa'>Base de demostración · Septiembre 2026</small></div>
+    <div class='card pc'><h3>Período B (Después)</h3><div class='datePick'><input type='date' id='b0' aria-label='Fecha de inicio del período B'><button type='button' class='dateTrigger' data-picker='b0' aria-label='Abrir calendario para el período B'><svg class='i'><use href='#cal'/></svg></button></div><small class='w' id='sb'>Muestra simulada · No es evidencia real</small></div>
+   </div>
+   <div class='g2'>
+    <div class='card ch'><div class='hd'><div><h3>Período A (Antes)</h3><p class='sub'>Reportes por intervalo de 3 días</p></div><div class='big'><strong id='ta'>128</strong><small>reportes</small></div></div><svg id='ca' viewBox='0 0 340 185' role='img' aria-label='Línea de reportes del período A, total 128'></svg><div class='lgd'><i style='background:#b79ee3'></i><span id='la'>A · Distribución ilustrativa, total base 128</span></div></div>
+    <div class='card ch'><div class='hd'><div><h3>Período B (Después)</h3><p class='sub'>Reportes por intervalo de 3 días</p></div><div class='big'><strong id='tb'>100</strong><small>reportes</small></div></div><svg id='cb' viewBox='0 0 340 185' role='img' aria-label='Línea de reportes del período B, total 100'></svg><div class='lgd'><i style='background:#d6d6e2'></i><span id='lb'>B · Simulación ilustrativa, 30 días</span></div></div>
+   </div>
+   <div class='warn'><svg class='i'><use href='#warn'/></svg><span>Nota: Una disminución de reportes no demuestra por sí sola una reducción del acoso. Contraste con informes de patrullaje.</span></div>
+   <div class='inf'><svg class='i'><use href='#info'/></svg><div><b>Antes y después: etiquetas temporales del escenario</b>La frecuencia de reporte también depende del canal y de la disposición a reportar. No se han incorporado informes de patrullaje ni evidencias de una intervención.</div></div>
+   <div class='foot'><svg class='i'><use href='#lock'/></svg>Información agregada y anónima para prevención · Sin identificación personal</div>
+  </div>
+ </div>
+</section>
+
+<!-- 6. Generador de reportes PDF -->
+<section class='screen app' id='rep'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'><div><h2>Generador de Reportes PDF</h2><p>Reportes / Resumen agregado para uso público</p></div><button class='bk' data-go='aut'><svg class='i' style='width:16px;height:16px'><use href='#back'/></svg>Volver al incidente</button></header>
+  <div class='body'>
+   <div class='gl'>
+    <div class='gc'>
+     <div class='card gf'>
+      <h3>Generar Resumen Estadístico</h3><p class='sub' style='margin:0'>Selecciona el ámbito y el periodo de análisis.</p>
+      <label for='gj'>Seleccionar Jurisdicción/Zona</label>
+      <div class='inp'><select id='gj'><option>Distrito Central</option><option>Estación Norte</option><option>Mercado</option><option>Av. Central</option></select><svg class='i'><use href='#down'/></svg></div>
+      <label for='gm'>Mes de análisis</label>
+      <div class='inp'><select id='gm'></select><svg class='i'><use href='#down'/></svg></div>
+      <label for='gy'>Año</label>
+      <div class='inp'><select id='gy'><option>2026</option><option>2025</option></select><svg class='i'><use href='#down'/></svg></div>
+      <button class='btn lt' id='gg'>Generar PDF</button>
+      <button class='btn ghost' id='printSummary' type='button'><svg class='i'><use href='#prn'/></svg>Imprimir resumen de reportes</button>
+     </div>
+     <div class='card gi'><svg class='i'><use href='#info'/></svg><div><b>Vista previa de demostración</b><p>Datos agregados: 128 reportes. Sin testimonios ni identificadores personales.</p><p style='margin:0'>El resumen imprimible reúne únicamente los reportes asociados en esta sección, sin incorporar registros de Gestión.</p></div></div>
+    </div>
+    <div>
+     <div class='pvh'>Vista previa del documento<span>A4 · Vertical</span></div>
+     <div class='paper'>
+      <small class='pk'>ACOMPAÑA · PORTAL INSTITUCIONAL</small>
+      <h4>Resumen Estadístico de Incidentes</h4>
+      <p id='dj'>Distrito Central · Septiembre 2026</p>
+      <small class='pk'>DATOS DE DEMOSTRACIÓN · NO SON CASOS REALES</small>
+      <div class='pt'>Total de reportes agregados<strong>128</strong></div>
+      <table><thead><tr><th>Tipo de Incidente</th><th>Reportes</th></tr></thead><tbody><tr><td>Verbal</td><td>76</td></tr><tr><td>Seguimiento</td><td>34</td></tr><tr><td>Físico</td><td>18</td></tr></tbody></table>
+      <h5>Distribución de reportes por tipo</h5>
+      <div class='br'><span>Verbal</span><i style='width:100%'></i><b>76</b></div>
+      <div class='br'><span>Seguimiento</span><i style='width:44.7%'></i><b>34</b></div>
+      <div class='br'><span>Físico</span><i style='width:23.7%'></i><b>18</b></div>
+      <footer>Nota: Documento anonimizado para uso público<span>Página 1 de 1</span></footer>
+     </div>
+     <div class='cap'>Representación de documento · Datos de demostración</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7. Vista de incidente autorizado -->
+<section class='screen app' id='aut'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Incidente Compartido por Víctima</h2><p>Reportes / Vista autorizada</p></div>
+   <div class='reportActions'>
+    <label class='inp' style='width:250px;height:38px;font-size:12px'><svg class='i' style='width:15px;height:15px'><use href='#srch'/></svg><input id='aq' placeholder='Ingresar código de acceso' aria-label='Código de acceso'></label>
+    <button class='btn ghost' id='printAllActs' type='button'><svg class='i'><use href='#prn'/></svg>Imprimir resumen de actas</button>
+    <button class='bk' data-go='rep'><svg class='i' style='width:16px;height:16px'><use href='#back'/></svg>Generador PDF</button>
+   </div>
+  </header>
+  <div class='body'>
+   <div class='meta'><span id='reportMeta'>Datos de demostración · No corresponde a un caso real</span><span class='pill' id='reportMode'>Vista autorizada · Simulación</span></div>
+   <div class='card' style='padding:0;overflow:hidden'>
+    <div class='at'><svg class='i' style='width:16px;height:16px'><use href='#shield'/></svg>Atención: Datos compartidos con autorización explícita de la usuaria<span id='ic' style='margin-left:auto;color:var(--mu);font-size:11px'></span></div>
+    <div class='ab'>
+     <div class='g2' style='grid-template-columns:1.3fr 1fr'><div class='bx'><small>Fecha:</small><b id='ia'>15 de septiembre de 2026</b></div><div class='bx'><small>Hora:</small><b id='ih'>18:30</b></div></div>
+     <div class='bx'><small>Zona referencial:</small><b id='iz'>Parque Central · Área pública de referencia</b></div>
+     <b style='font-size:13px;margin-top:6px'>Descripción del hecho</b>
+     <div class='ds'><span id='id1'>[Aquí se mostrará la descripción compartida por la usuaria.]</span><small id='id2'>Texto de posición para esta demostración. No contiene un testimonio real ni información que permita identificar a una persona.</small><button type='button' class='btn ghost retryLocation' data-retry-location hidden>Capturar o reintentar ubicación</button></div>
+    </div>
+   </div>
+   <div class='fr'><span>Zona referencial, no domiciliaria. Sin nombres ni datos personales.</span><button class='btn ghost' id='pr'><svg class='i'><use href='#prn'/></svg>Imprimir reporte para acta</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8. Gestión de registros -->
+<section class='screen app' id='reg'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Gestión de Registros</h2><p>Distrito Central · Centralización y revisión de datos faltantes</p></div>
+   <div class='date'><svg class='i' style='width:16px;height:16px'><use href='#cal'/></svg>01 – 30 sep 2026<svg class='i' style='width:14px;height:14px'><use href='#down'/></svg></div>
+  </header>
+  <div class='body'>
+   <div class='meta'><span>● Registros de muestra anónimos · Septiembre 2026</span><span>Sin nombres ni datos de víctimas</span></div>
+   <div class='regFilters'>
+    <div class='filterLine channelLine'><b>Canal de origen</b><div class='filterChoices originChoices'><button class='cp on' data-c=''><svg class='i'><use href='#chk'/></svg>Todos</button><button class='cp' data-c='Llamada'><svg class='i'><use href='#chk'/></svg>Llamada</button><button class='cp' data-c='Serenazgo'><svg class='i'><use href='#chk'/></svg>Serenazgo</button><button class='cp' data-c='App'><svg class='i'><use href='#chk'/></svg>App</button><button class='cp' data-c='Patrullaje'><svg class='i'><use href='#chk'/></svg>Patrullaje</button><button class='cp' data-c='Comentarios vecinales'><svg class='i'><use href='#chk'/></svg>Comentarios vecinales</button><button class='cp' data-c='Otra fuente'><svg class='i'><use href='#chk'/></svg>Otra fuente</button><button class='cp' data-c='Alerta de pánico'><svg class='i'><use href='#chk'/></svg>Alerta de pánico</button></div><div class='filterActions'><button type='button' class='wb' id='missingToggle' aria-pressed='false'><svg class='i'><use href='#warn'/></svg><span id='wn'>6 celdas por completar</span></button><button class='bn' id='nr'><svg class='i' style='width:16px;height:16px'><use href='#plus'/></svg>Registrar incidente</button></div></div>
+    <div class='filterLine'><b>Zona</b><div class='filterChoices' id='zoneChoices'></div></div>
+    <div class='filterLine'><b>Tipo de incidente</b><div class='filterChoices' id='typeChoices'></div></div>
+    <div class='filterLine'><b>Fecha específica</b><div class='datePick'><input type='date' id='filterDate' aria-label='Filtrar por fecha'><button type='button' class='dateTrigger' id='filterCalendar' aria-label='Abrir calendario de filtro'><svg class='i'><use href='#cal'/></svg></button></div><button class='btn clearFilters' id='clearFilters' type='button'><svg class='i'><use href='#x'/></svg>Limpiar filtros</button></div>
+   </div>
+   <div class='card' style='padding:0;overflow:hidden'>
+    <div class='rh'><b>Registros por canal</b><span id='rc'>8 registros de muestra · Todos los canales</span></div>
+    <div class='tw rt'><table><thead><tr><th>ID</th><th>Origen</th><th>Fecha</th><th>Hora</th><th>Zona</th><th>Tipo</th><th>Ubicación GPS</th><th>Descripción</th></tr></thead><tbody id='rb'></tbody></table></div>
+    <div class='rf'><span><svg class='i'><use href='#pen'/></svg>Completa únicamente datos respaldados por la fuente.</span><span id='pg'>‹ 1–8 de 8 ›</span></div>
+   </div>
+   <div class='nt'><svg class='i'><use href='#info'/></svg><span>«Sin información» indica un dato desconocido, no cero reportes ni baja incidencia. Los valores faltantes se mantienen visibles hasta su revisión.</span></div>
+   <div class='foot'><svg class='i'><use href='#lock'/></svg>Acceso institucional restringido · Edición orientada a calidad de datos, sin identificación personal</div>
+  </div>
+ </div>
+</section>
+
+<div class='ov' id='ov' role='dialog' aria-modal='true' aria-labelledby='mt'>
+ <div class='md'>
+  <div class='mhd'><div><h3 id='mt'>Registrar / Editar Incidente Centralizado</h3><small>Formulario de demostración · Registro sin identificación personal</small></div><button id='mx' aria-label='Cerrar'><svg class='i'><use href='#x'/></svg></button></div>
+  <div class='mbd'>
+   <div><label for='fo'>Canal de Origen (Ej. Llamada, Serenazgo, App)</label><div class='inp'><select id='fo'><option>Llamada</option><option>Serenazgo</option><option>App</option><option>Patrullaje</option><option>Comentarios vecinales</option><option>Otra fuente</option><option>Alerta de pánico</option></select><svg class='i'><use href='#down'/></svg></div></div>
+   <div class='mg'>
+    <div><label for='ff'>Fecha</label><div class='uk'><div class='inp'><input id='ff' type='date' placeholder='Sin información' disabled></div><label class='ck2'><input type='checkbox' id='fu' checked>Desconocido (Sin información)</label></div></div>
+    <div><label for='fh'>Hora</label><div class='uk'><div class='inp'><input id='fh' type='time' step='1' placeholder='Sin información' disabled></div><label class='ck2'><input type='checkbox' id='fk' checked>Desconocido (Sin información)</label></div></div>
+    <div><label for='fz'>Zona</label><div class='inp'><select id='fz'></select><svg class='i'><use href='#down'/></svg></div></div>
+    <div><label for='ftp'>Tipo de Incidente</label><div class='inp'><select id='ftp'></select><svg class='i'><use href='#down'/></svg></div></div>
+   </div>
+   <div id='gpsField' hidden><label for='gpsValue'>Ubicación GPS guardada</label><div class='inp'><span id='gpsValue'></span></div><button type='button' class='btn ghost' id='retryGps' hidden>Capturar o reintentar ubicación</button></div>
+    <div><label for='fdsc'>Descripción del incidente o hallazgos</label><textarea id='fdsc' maxlength='1000' placeholder='Describe lo ocurrido o añade los hallazgos de la fuente.'></textarea></div>
+    <p class='mn'>Los datos desconocidos se conservan sin información. No se completan con valores estimados.</p>
+  </div>
+  <div class='mf'><button class='btn ghost' id='mc'>Cancelar</button><button class='btn lt' id='ms'>Guardar Reporte</button></div>
+ </div>
+</div>
+
+<!-- 9. Directorio de servicios -->
+<section class='screen app' id='dir'>
+ <aside class='side'></aside>
+ <div class='main'>
+  <header class='top'>
+   <div><h2>Directorio de Servicios de Atención</h2><p>Distrito Central · Lectura descriptiva, sin inferencia causal</p></div>
+   <div class='date'><svg class='i' style='width:16px;height:16px'><use href='#cal'/></svg>Escenario de demostración<svg class='i' style='width:14px;height:14px'><use href='#down'/></svg></div>
+  </header>
+  <div class='body'>
+   <label class='inp' style='height:46px;font-size:13px'><svg class='i' style='width:16px;height:16px'><use href='#srch'/></svg><input id='dq' placeholder='Buscar institución o servicio…' aria-label='Buscar institución o servicio' autocomplete='off'></label>
+   <div class='g2' id='dg'></div>
+   <p class='sub' id='dn' hidden></p>
+  </div>
+ </div>
+</section>
+
+<div class='ov' id='ov2' role='dialog' aria-modal='true' aria-labelledby='dt'>
+ <div class='md'>
+  <div class='mhd'><div><h3 id='dt'></h3><small>Datos de referencia · Verifica en el canal oficial</small></div><button id='dx2' aria-label='Cerrar'><svg class='i'><use href='#x'/></svg></button></div>
+  <div class='mbd' id='db'></div>
+  <div class='mf'><a class='btn call' id='dcl' href='#'><svg class='i'><use href='#phone'/></svg>Llamar</a><button class='btn lt' id='dc2'>Cerrar</button></div>
+ </div>
+</div>
+
+<div class='ov' id='ov3' role='dialog' aria-modal='true' aria-labelledby='vt'>
+ <div class='md' style='width:min(100%,620px)'>
+  <div class='mhd'><div><h3 id='vt'></h3><small>Registro de muestra · Sin identificación personal</small></div><button id='vx' aria-label='Cerrar'><svg class='i'><use href='#x'/></svg></button></div>
+  <div class='mbd' id='vb'></div>
+  <div class='mf'><button class='btn ghost' id='ve'>Editar</button><button class='btn lt' id='vc'>Cerrar</button></div>
+ </div>
+</div>
+
+<div class='toast' id='ts' role='status'></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts-map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
