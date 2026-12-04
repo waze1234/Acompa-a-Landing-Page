@@ -32,3 +32,8 @@ acompaña/
 Los registros incluidos son datos ilustrativos anonimizados y no describen casos reales. `data.js` concentra esas muestras y los umbrales configurables. En las gráficas, los grupos con menos de cinco reportes muestran una barra referencial de altura uniforme con la etiqueta «<5»; el mapa oculta esos grupos. El indicador de zonas críticas usa el umbral de 21 reportes. La comparativa es simulada.
 
 El portal es una maqueta funcional para demostración, no un sistema listo para recibir información real sensible. El umbral se aplica a las vistas agregadas; no sustituye controles de acceso, almacenamiento seguro ni reglas de privacidad en un servidor.
+
+
+https://waze1234.github.io/Acompa-a-Landing-Page/web-institucional/index.html
+
+
